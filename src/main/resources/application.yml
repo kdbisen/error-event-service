@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: error-event-service
+  
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/error_events_db}
+      # Alternative configuration:
+      # host: localhost
+      # port: 27017
+      # database: error_events_db
+      # username: ${MONGODB_USERNAME:}
+      # password: ${MONGODB_PASSWORD:}
+
+server:
+  port: 8080
+
+# Service metadata
+service:
+  name: ${SERVICE_NAME:error-event-service}
+  environment: ${ENVIRONMENT:development}
+
+# Note: OpenShift/Kubernetes cluster info is detected automatically at runtime
+# from environment variables and service account files - no config needed
+
+# Error event configuration
+error-events:
+  enabled: true
+  async:
+    enabled: true
+    core-pool-size: 2
+    max-pool-size: 4
+    queue-capacity: 1000
+  logging:
+    max-stacktrace-length: 20000
+    max-body-length: 4000
+    include-request-body: true
+    include-headers: true
+
+# Actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    root: INFO
+    com.example.errorevent: DEBUG
+    org.springframework.data.mongodb: DEBUG
+
