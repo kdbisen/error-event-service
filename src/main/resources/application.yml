@@ -11,6 +11,19 @@ spring:
       # database: error_events_db
       # username: ${MONGODB_USERNAME:}
       # password: ${MONGODB_PASSWORD:}
+  
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
 
 server:
   port: 8080
@@ -52,4 +65,11 @@ logging:
     root: INFO
     com.example.errorevent: DEBUG
     org.springframework.data.mongodb: DEBUG
+
+# EOD Report configuration
+eod-report:
+  enabled: ${EOD_REPORT_ENABLED:true}
+  schedule: ${EOD_REPORT_SCHEDULE:0 0 18 * * ?}  # 6 PM daily (cron format)
+  recipients: ${EOD_REPORT_RECIPIENTS:admin@example.com,devops@example.com}  # Comma-separated emails
+  from: ${EOD_REPORT_FROM:noreply@example.com}
 
